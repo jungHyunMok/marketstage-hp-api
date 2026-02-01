@@ -1,5 +1,16 @@
 import nodemailer from 'nodemailer';
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Max-Age': '86400',
+};
+
+function setCors(res) {
+  Object.entries(CORS_HEADERS).forEach(([key, value]) => res.setHeader(key, value));
+}
+
 function escapeHtml(str) {
   if (str == null || str === '') return '-';
   return String(str)
@@ -10,6 +21,13 @@ function escapeHtml(str) {
 }
 
 export default async function handler(req, res) {
+  setCors(res);
+
+  if (req.method === 'OPTIONS') {
+    res.status(200).end();
+    return;
+  }
+
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
     return;
