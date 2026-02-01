@@ -46,7 +46,7 @@ export default async function handler(req, res) {
     auth: { user, pass },
   });
 
-  const logoUrl = (process.env.LOGO_URL || 'https://marketstage.co.kr/assets/mainLogo.png').trim();
+  const logoUrl = (process.env.LOGO_URL || 'https://marketstage.co.kr/assets/companyLogo/mainLogo.png').trim();
   const homepageUrl = 'https://marketstage.co.kr';
   const titleLabel = contactType ? `[문의 / ${escapeHtml(contactType)}]` : '[문의]';
 
@@ -77,8 +77,7 @@ export default async function handler(req, res) {
 <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #E5E7EB; color: #374151; margin: 0; padding: 0;">
   <div class="wrap" style="max-width: 560px; margin: 0 auto; padding: 32px 24px;">
     <div class="header" style="text-align: center; margin-bottom: 24px;">
-      <img src="${escapeHtml(logoUrl)}" alt="마켓플레이스" class="header-logo" style="height: 36px; width: auto; vertical-align: middle; display: inline-block;" />
-      <span class="header-brand" style="font-size: 20px; font-weight: 700; color: #1F2937; vertical-align: middle;">마켓플레이스</span>
+      <span class="header-brand" style="font-size: 20px; font-weight: 700; color: #1F2937; vertical-align: middle;">(주)마켓스테이지</span>
     </div>
     <h1 class="main-title" style="font-size: 24px; font-weight: 700; color: #374151; margin: 0 0 24px 0; text-align: center;">${titleLabel}</h1>
 
