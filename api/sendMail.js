@@ -51,27 +51,68 @@ export default async function handler(req, res) {
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 560px; margin: 0 auto; padding: 24px; }
-    table { width: 100%; border-collapse: collapse; }
-    th { text-align: left; padding: 10px 12px; background: #f5f5f5; border: 1px solid #e0e0e0; width: 120px; }
-    td { padding: 10px 12px; border: 1px solid #e0e0e0; }
-    .label { font-weight: 600; }
-    a.mailto { color: #0066cc; text-decoration: none; }
-    a.mailto:hover { text-decoration: underline; }
-    .message-cell { white-space: pre-wrap; word-break: break-word; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; margin: 0; padding: 0; background: #1A1A2E; color: #E4E4E7; }
+    .wrap { max-width: 560px; margin: 0 auto; padding: 32px 24px; }
+    .title { font-size: 28px; font-weight: 700; color: #fff; margin: 0 0 12px 0; letter-spacing: -0.02em; }
+    .subtitle { font-size: 14px; color: #A1A1AA; margin: 0 0 28px 0; line-height: 1.5; }
+    .field { background: #2C2C40; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.06); }
+    .field-label { font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500; }
+    .field-value { font-size: 15px; color: #E4E4E7; }
+    .message-box { background: #2C2C40; border-radius: 12px; padding: 16px; margin-top: 12px; border: 1px solid rgba(129, 140, 248, 0.45); box-shadow: 0 0 20px rgba(129, 140, 248, 0.08); }
+    .message-label { font-size: 12px; color: #71717A; margin-bottom: 8px; font-weight: 500; }
+    .message-value { font-size: 15px; color: #E4E4E7; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
+    a.mailto { color: #818CF8; text-decoration: none; }
+    .footer { margin-top: 24px; font-size: 13px; color: #71717A; }
   </style>
 </head>
-<body>
-  <h2 style="margin-top: 0;">문의가 도착했습니다</h2>
-  <table>
-    <tr><th>이름</th><td>${escapeHtml(name)}</td></tr>
-    <tr><th>이메일</th><td><a class="mailto" href="mailto:${encodeURIComponent(email)}">${escapeHtml(email)}</a></td></tr>
-    <tr><th>문의유형</th><td>${escapeHtml(contactType)}</td></tr>
-    <tr><th>회사명 / 팀명</th><td>${escapeHtml(companyName)}</td></tr>
-    <tr><th>문의내용</th><td class="message-cell">${escapeHtml(contactMessage)}</td></tr>
-  </table>
-  <p style="margin-top: 20px; font-size: 13px; color: #666;">위 이메일을 클릭하면 해당 주소로 메일을 보낼 수 있습니다.</p>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1A1A2E; color: #E4E4E7; margin: 0; padding: 0;">
+  <div class="wrap" style="max-width: 560px; margin: 0 auto; padding: 32px 24px;">
+    <h1 class="title" style="font-size: 28px; font-weight: 700; color: #fff; margin: 0 0 12px 0;">Contact</h1>
+    <p class="subtitle" style="font-size: 14px; color: #A1A1AA; margin: 0 0 28px 0; line-height: 1.5;">도입 문의, 파트너십, 미디어/협업 등 무엇이든 편하게 남겨주세요. (영업일 기준 빠르게 회신드립니다.)</p>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom: 12px;">
+      <tr>
+        <td width="50%" style="padding-right: 6px; vertical-align: top;">
+          <div class="field" style="background: #2C2C40; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.06);">
+            <div class="field-label" style="font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500;">성함</div>
+            <div class="field-value" style="font-size: 15px; color: #E4E4E7;">${escapeHtml(name)}</div>
+          </div>
+        </td>
+        <td width="50%" style="padding-left: 6px; vertical-align: top;">
+          <div class="field" style="background: #2C2C40; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.06);">
+            <div class="field-label" style="font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500;">이메일</div>
+            <div class="field-value" style="font-size: 15px; color: #E4E4E7;"><a href="mailto:${encodeURIComponent(email)}" style="color: #818CF8; text-decoration: none;">${escapeHtml(email)}</a></div>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom: 12px;">
+      <tr>
+        <td width="50%" style="padding-right: 6px; vertical-align: top;">
+          <div class="field" style="background: #2C2C40; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.06);">
+            <div class="field-label" style="font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500;">문의 유형 선택</div>
+            <div class="field-value" style="font-size: 15px; color: #E4E4E7;">${escapeHtml(contactType)}</div>
+          </div>
+        </td>
+        <td width="50%" style="padding-left: 6px; vertical-align: top;">
+          <div class="field" style="background: #2C2C40; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.06);">
+            <div class="field-label" style="font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500;">회사/팀명 (선택)</div>
+            <div class="field-value" style="font-size: 15px; color: #E4E4E7;">${escapeHtml(companyName)}</div>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <div class="message-box" style="background: #2C2C40; border-radius: 12px; padding: 16px; border: 1px solid rgba(129, 140, 248, 0.45); box-shadow: 0 0 20px rgba(129, 140, 248, 0.08);">
+      <div class="message-label" style="font-size: 12px; color: #71717A; margin-bottom: 8px; font-weight: 500;">문의 내용을 자세히 적어주세요 (예: 카테고리, 운영 방식, 필요 기능 등)</div>
+      <div class="message-value" style="font-size: 15px; color: #E4E4E7; white-space: pre-wrap; word-break: break-word; line-height: 1.6;">${escapeHtml(contactMessage)}</div>
+    </div>
+
+    <p class="footer" style="margin-top: 24px; font-size: 13px; color: #71717A;">위 이메일을 클릭하면 해당 주소로 메일을 보낼 수 있습니다.</p>
+  </div>
 </body>
 </html>
   `.trim();
