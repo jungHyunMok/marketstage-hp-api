@@ -46,6 +46,10 @@ export default async function handler(req, res) {
     auth: { user, pass },
   });
 
+  const logoUrl = (process.env.LOGO_URL || 'https://marketstage.co.kr/assets/mainLogo.png').trim();
+  const homepageUrl = 'https://marketstage.co.kr';
+  const titleLabel = contactType ? `[문의 / ${escapeHtml(contactType)}]` : '[문의]';
+
   const html = `
 <!DOCTYPE html>
 <html>
@@ -53,65 +57,59 @@ export default async function handler(req, res) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; margin: 0; padding: 0; background: #1A1A2E; color: #E4E4E7; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; margin: 0; padding: 0; background: #E5E7EB; color: #374151; }
     .wrap { max-width: 560px; margin: 0 auto; padding: 32px 24px; }
-    .title { font-size: 28px; font-weight: 700; color: #fff; margin: 0 0 12px 0; letter-spacing: -0.02em; }
-    .subtitle { font-size: 14px; color: #A1A1AA; margin: 0 0 28px 0; line-height: 1.5; }
-    .field { background: #2C2C40; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.06); }
-    .field-label { font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500; }
-    .field-value { font-size: 15px; color: #E4E4E7; }
-    .message-box { background: #2C2C40; border-radius: 12px; padding: 16px; margin-top: 12px; border: 1px solid rgba(129, 140, 248, 0.45); box-shadow: 0 0 20px rgba(129, 140, 248, 0.08); }
-    .message-label { font-size: 12px; color: #71717A; margin-bottom: 8px; font-weight: 500; }
-    .message-value { font-size: 15px; color: #E4E4E7; white-space: pre-wrap; word-break: break-word; line-height: 1.6; }
-    a.mailto { color: #818CF8; text-decoration: none; }
-    .footer { margin-top: 24px; font-size: 13px; color: #71717A; }
+    .header { text-align: center; margin-bottom: 24px; }
+    .header-logo { display: inline-block; vertical-align: middle; margin-right: 8px; }
+    .header-brand { font-size: 20px; font-weight: 700; color: #1F2937; vertical-align: middle; }
+    .main-title { font-size: 24px; font-weight: 700; color: #374151; margin: 0 0 24px 0; text-align: center; letter-spacing: -0.02em; }
+    .card { background: #2D3748; border-radius: 16px; padding: 28px 24px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+    .card-intro { font-size: 14px; color: #9CA3AF; margin: 0 0 20px 0; }
+    .row { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0; }
+    .row:last-child { border-bottom: none; }
+    .row-label { font-size: 13px; color: #9CA3AF; margin-bottom: 4px; }
+    .row-value { font-size: 15px; color: #fff; font-weight: 500; }
+    a.link { color: #60A5FA; text-decoration: none; }
+    .btn-wrap { text-align: center; margin-top: 28px; }
+    .btn { display: inline-block; padding: 14px 32px; background: linear-gradient(180deg, #4F8CF7 0%, #2563EB 100%); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 12px; border: none; }
   </style>
 </head>
-<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1A1A2E; color: #E4E4E7; margin: 0; padding: 0;">
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #E5E7EB; color: #374151; margin: 0; padding: 0;">
   <div class="wrap" style="max-width: 560px; margin: 0 auto; padding: 32px 24px;">
-    <h1 class="title" style="font-size: 28px; font-weight: 700; color: #fff; margin: 0 0 12px 0;">Contact</h1>
-    <p class="subtitle" style="font-size: 14px; color: #A1A1AA; margin: 0 0 28px 0; line-height: 1.5;">도입 문의, 파트너십, 미디어/협업 등 무엇이든 편하게 남겨주세요. (영업일 기준 빠르게 회신드립니다.)</p>
+    <div class="header" style="text-align: center; margin-bottom: 24px;">
+      <img src="${escapeHtml(logoUrl)}" alt="마켓플레이스" class="header-logo" style="height: 36px; width: auto; vertical-align: middle; display: inline-block;" />
+      <span class="header-brand" style="font-size: 20px; font-weight: 700; color: #1F2937; vertical-align: middle;">마켓플레이스</span>
+    </div>
+    <h1 class="main-title" style="font-size: 24px; font-weight: 700; color: #374151; margin: 0 0 24px 0; text-align: center;">${titleLabel}</h1>
 
-    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom: 12px;">
-      <tr>
-        <td width="50%" style="padding-right: 6px; vertical-align: top;">
-          <div class="field" style="background: #2C2C40; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.06);">
-            <div class="field-label" style="font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500;">성함</div>
-            <div class="field-value" style="font-size: 15px; color: #E4E4E7;">${escapeHtml(name)}</div>
-          </div>
-        </td>
-        <td width="50%" style="padding-left: 6px; vertical-align: top;">
-          <div class="field" style="background: #2C2C40; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.06);">
-            <div class="field-label" style="font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500;">이메일</div>
-            <div class="field-value" style="font-size: 15px; color: #E4E4E7;"><a href="mailto:${encodeURIComponent(email)}" style="color: #818CF8; text-decoration: none;">${escapeHtml(email)}</a></div>
-          </div>
-        </td>
-      </tr>
-    </table>
+    <div class="card" style="background: #2D3748; border-radius: 16px; padding: 28px 24px; margin-bottom: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.12);">
+      <p class="card-intro" style="font-size: 14px; color: #9CA3AF; margin: 0 0 20px 0;">홈페이지에 새로운 문의가 접수되었습니다.</p>
 
-    <table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom: 12px;">
-      <tr>
-        <td width="50%" style="padding-right: 6px; vertical-align: top;">
-          <div class="field" style="background: #2C2C40; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.06);">
-            <div class="field-label" style="font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500;">문의 유형 선택</div>
-            <div class="field-value" style="font-size: 15px; color: #E4E4E7;">${escapeHtml(contactType)}</div>
-          </div>
-        </td>
-        <td width="50%" style="padding-left: 6px; vertical-align: top;">
-          <div class="field" style="background: #2C2C40; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.06);">
-            <div class="field-label" style="font-size: 12px; color: #71717A; margin-bottom: 6px; font-weight: 500;">회사/팀명 (선택)</div>
-            <div class="field-value" style="font-size: 15px; color: #E4E4E7;">${escapeHtml(companyName)}</div>
-          </div>
-        </td>
-      </tr>
-    </table>
-
-    <div class="message-box" style="background: #2C2C40; border-radius: 12px; padding: 16px; border: 1px solid rgba(129, 140, 248, 0.45); box-shadow: 0 0 20px rgba(129, 140, 248, 0.08);">
-      <div class="message-label" style="font-size: 12px; color: #71717A; margin-bottom: 8px; font-weight: 500;">문의 내용을 자세히 적어주세요 (예: 카테고리, 운영 방식, 필요 기능 등)</div>
-      <div class="message-value" style="font-size: 15px; color: #E4E4E7; white-space: pre-wrap; word-break: break-word; line-height: 1.6;">${escapeHtml(contactMessage)}</div>
+      <div class="row" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0;">
+        <div class="row-label" style="font-size: 13px; color: #9CA3AF; margin-bottom: 4px;">성함</div>
+        <div class="row-value" style="font-size: 15px; color: #fff; font-weight: 500;">${escapeHtml(name)}</div>
+      </div>
+      <div class="row" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0;">
+        <div class="row-label" style="font-size: 13px; color: #9CA3AF; margin-bottom: 4px;">이메일</div>
+        <div class="row-value" style="font-size: 15px; color: #fff; font-weight: 500;"><a href="mailto:${encodeURIComponent(email)}" style="color: #60A5FA; text-decoration: none;">${escapeHtml(email)}</a></div>
+      </div>
+      <div class="row" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0;">
+        <div class="row-label" style="font-size: 13px; color: #9CA3AF; margin-bottom: 4px;">문의 유형 선택</div>
+        <div class="row-value" style="font-size: 15px; color: #fff; font-weight: 500;">${escapeHtml(contactType)}</div>
+      </div>
+      <div class="row" style="border-bottom: 1px solid rgba(255,255,255,0.08); padding: 14px 0;">
+        <div class="row-label" style="font-size: 13px; color: #9CA3AF; margin-bottom: 4px;">회사/팀명 (선택)</div>
+        <div class="row-value" style="font-size: 15px; color: #fff; font-weight: 500;">${escapeHtml(companyName)}</div>
+      </div>
+      <div class="row" style="padding: 14px 0;">
+        <div class="row-label" style="font-size: 13px; color: #9CA3AF; margin-bottom: 4px;">문의 내용</div>
+        <div class="row-value" style="font-size: 15px; color: #fff; font-weight: 500; white-space: pre-wrap; word-break: break-word;">${escapeHtml(contactMessage)}</div>
+      </div>
     </div>
 
-    <p class="footer" style="margin-top: 24px; font-size: 13px; color: #71717A;">위 이메일을 클릭하면 해당 주소로 메일을 보낼 수 있습니다.</p>
+    <div class="btn-wrap" style="text-align: center; margin-top: 28px;">
+      <a href="${escapeHtml(homepageUrl)}" class="btn" style="display: inline-block; padding: 14px 32px; background: linear-gradient(180deg, #4F8CF7 0%, #2563EB 100%); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 12px;">마켓스테이지 홈페이지로 이동</a>
+    </div>
   </div>
 </body>
 </html>
